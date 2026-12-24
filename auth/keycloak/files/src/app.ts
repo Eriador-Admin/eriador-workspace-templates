@@ -5,11 +5,17 @@ import { generators } from "openid-client";
 import { getOidcClient } from "./auth.js";
 
 const app = express();
+function required(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new Error(`Set ${name} in .env before starting.`);
+  return value;
+}
+
 const PORT = parseInt(process.env.PORT || "3000", 10);
 
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "change-me",
+    secret: required("SESSION_SECRET"),
     resave: false,
     saveUninitialized: false,
   })

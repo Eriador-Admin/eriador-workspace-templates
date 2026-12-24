@@ -3,7 +3,7 @@ import { Issuer } from "openid-client";
 const KEYCLOAK_URL = process.env.KEYCLOAK_URL || "http://localhost:8080";
 const REALM = process.env.KEYCLOAK_REALM || "myapp";
 const CLIENT_ID = process.env.KEYCLOAK_CLIENT_ID || "myapp-client";
-const CLIENT_SECRET = process.env.KEYCLOAK_CLIENT_SECRET || "change-me-secret";
+const CLIENT_SECRET = process.env.KEYCLOAK_CLIENT_SECRET;
 
 export async function getOidcClient() {
   const issuer = await Issuer.discover(
